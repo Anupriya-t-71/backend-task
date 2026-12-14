@@ -15,6 +15,8 @@ services:
     MONGO_URI: mongodb://mongo:27017/authdb
     JWT_SECRET: Change_me
     JWT_EXPIRES_IN: 1h
+    depends_on:
+      - mongodb
    
 
   product-service:
@@ -25,5 +27,7 @@ services:
     environment:
     MONGO_URI: mongodb://mongo:27017/productdb  
     JWT_SECRET: Change_me
+    depends_on:
+      - mongodb
 
           
