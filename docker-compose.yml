@@ -20,7 +20,7 @@ services:
   product-service:
     build: ./product-service
     container_name: product-service
-     ports:
+    ports:
       - "3002:3002"
     environment:
     MONGO_URI: mongodb://mongo:27017/productdb  
