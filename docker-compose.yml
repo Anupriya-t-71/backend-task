@@ -9,13 +9,21 @@ services:
   auth-service:
     build: ./auth-service
     container_name: auth-service
-    env_file:
-      - ./auth-service/.env
+    ports:
+      - "3001:3001"
+    environment:
+    MONGO_URI: mongodb://mongo:27017/authdb
+    JWT_SECRET: Change_me
+    JWT_EXPIRES_IN: 1h
+   
 
   product-service:
     build: ./product-service
     container_name: product-service
-    env_file:
-      - ./product-service/.env    
+     ports:
+      - "3002:3002"
+    environment:
+    MONGO_URI: mongodb://mongo:27017/productdb  
+    JWT_SECRET: Change_me
 
           
