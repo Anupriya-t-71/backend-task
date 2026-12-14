@@ -1,0 +1,22 @@
+services:
+  
+  mongodb:
+    image: mongo:4.4
+    container_name: mongodb
+    environment:
+      ports:
+        - "27017:27017"
+
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    env_file:
+      - /auth-service/.env
+
+  product-service:
+    build: ./product-service
+    container_name: product-service
+    env_file:
+      - /product-service/.env    
+
+          
